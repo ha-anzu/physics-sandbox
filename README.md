@@ -3,6 +3,10 @@
 A rigid-body physics engine written from scratch in JavaScript, with a Three.js
 sandbox front-end for experimenting with stacks, spheres, and impulse bombs.
 
+> **Local model test:** this entire project was built as a test of **Qwen 4 36B
+> running locally on a single RTX 3090** — engine, solver, front-end, and tests
+> included.
+
 ## Engine (no dependencies)
 
 - `src/math.js` — Vec3 and quaternion math (quaternion integration, world-space
