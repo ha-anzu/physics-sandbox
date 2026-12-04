@@ -1,0 +1,11 @@
+{
+  "name": "physics-sandbox",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "A from-scratch rigid body physics engine (SAT collision, sequential-impulse solver) with a Three.js sandbox front-end.",
+  "scripts": {
+    "test": "node test/physics.test.mjs",
+    "start": "python -m http.server 8000"
+  }
+}

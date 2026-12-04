@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Physics Sandbox</title>
+  <style>
+    :root { color-scheme: dark; }
+    * { box-sizing: border-box; }
+    html, body { margin: 0; height: 100%; overflow: hidden; background: #0b0e14; font-family: system-ui, sans-serif; }
+    #app { position: fixed; inset: 0; }
+    canvas { display: block; }
+    #ui {
+      position: fixed; top: 12px; left: 12px; z-index: 10;
+      background: rgba(16, 20, 30, 0.82); backdrop-filter: blur(8px);
+      border: 1px solid rgba(255,255,255,0.08); border-radius: 12px;
+      padding: 14px 16px; color: #e6edf3; width: 240px;
+      box-shadow: 0 8px 30px rgba(0,0,0,0.4);
+    }
+    #ui h1 { font-size: 15px; margin: 0 0 10px; font-weight: 650; letter-spacing: 0.2px; }
+    .row { display: flex; gap: 8px; margin-bottom: 8px; flex-wrap: wrap; }
+    button {
+      flex: 1; min-width: 60px; cursor: pointer; border: 1px solid rgba(255,255,255,0.12);
+      background: #1b2331; color: #e6edf3; padding: 8px 10px; border-radius: 8px;
+      font-size: 13px; transition: background 0.15s, transform 0.05s;
+    }
+    button:hover { background: #263243; }
+    button:active { transform: translateY(1px); }
+    button.accent { background: #2f6df6; border-color: #2f6df6; }
+    button.accent:hover { background: #3b78ff; }
+    label { font-size: 12px; color: #9fb0c3; display: flex; justify-content: space-between; margin: 6px 0 2px; }
+    input[type="range"] { width: 100%; accent-color: #2f6df6; }
+    #stats { font-size: 12px; color: #9fb0c3; margin-top: 10px; line-height: 1.5; border-top: 1px solid rgba(255,255,255,0.08); padding-top: 8px; }
+    #stats b { color: #e6edf3; }
+    #hint { position: fixed; bottom: 12px; left: 50%; transform: translateX(-50%); z-index: 10;
+      color: #7d8ea3; font-size: 12px; background: rgba(16,20,30,0.7); padding: 6px 12px; border-radius: 20px; }
+    kbd { background: #1b2331; border: 1px solid rgba(255,255,255,0.15); border-radius: 4px; padding: 1px 5px; font-size: 11px; }
+  </style>
+</head>
+<body>
+  <div id="app"></div>
+  <div id="ui">
+    <h1>Physics Sandbox</h1>
+    <div class="row">
+      <button id="spawnBox" class="accent">+ Box</button>
+      <button id="spawnSphere" class="accent">+ Sphere</button>
+    </div>
+    <div class="row">
+      <button id="spawnTower">Tower</button>
+      <button id="spawnBomb">Impulse</button>
+    </div>
+    <div class="row">
+      <button id="reset">Reset</button>
+      <button id="pause">Pause</button>
+    </div>
+    <label>Gravity <span id="gravVal">-20</span></label>
+    <input type="range" id="gravity" min="-40" max="0" step="1" value="-20" />
+    <div id="stats">
+      <div>Bodies: <b id="bodyCount">0</b></div>
+      <div>Contacts: <b id="contactCount">0</b></div>
+      <div>FPS: <b id="fps">0</b></div>
+    </div>
+  </div>
+  <div id="hint">
+    <kbd>Click</kbd> a body to grab &amp; throw · <kbd>Drag</kbd> empty space to orbit · <kbd>Scroll</kbd> to zoom
+  </div>
+
+  <script type="importmap">
+    {
+      "imports": {
+        "three": "https://unpkg.com/three@0.160.0/build/three.module.js",
+        "three/addons/": "https://unpkg.com/three@0.160.0/examples/jsm/"
+      }
+    }
+  </script>
+  <script type="module" src="./src/main.js"></script>
+</body>
+</html>
